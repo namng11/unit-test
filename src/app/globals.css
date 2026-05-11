@@ -1,0 +1,121 @@
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  --foreground: #191d26;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter-sans), Arial, Helvetica, sans-serif;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+} */
+/*
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #ffffff;
+  /* Đổi từ #191d26 sang #000000 (Đen tuyền) để chữ đậm và nét nhất trên nền trắng */
+  --foreground: #000000;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    /* Đổi từ #ededed sang #ffffff (Trắng tinh) để chữ nổi bần bật trên nền đen */
+    --foreground: #ffffff;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-inter-sans), Arial, Helvetica, sans-serif;
+
+  /* --- BẮT ĐẦU PHẦN ÉP NÉT CHỮ --- */
+  font-weight: 500; /* Tăng độ dày của chữ lên mức Medium */
+  -webkit-font-smoothing: antialiased; /* Vuốt sắc nét viền chữ trên Chrome/Edge/Safari */
+  -moz-osx-font-smoothing: grayscale; /* Vuốt sắc nét trên Firefox */
+  text-rendering: optimizeLegibility; /* Ép trình duyệt ưu tiên hiển thị chữ cho dễ đọc nhất */
+  /* --- KẾT THÚC PHẦN ÉP NÉT CHỮ --- */
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ======================================================
+   BIỆN PHÁP MẠNH: ÉP TOÀN BỘ CHỮ TRÊN WEB PHẢI ĐEN VÀ ĐẬM
+   ====================================================== */
+
+/* 1. Dùng dấu * để ép toàn bộ mọi thẻ (div, p, span, h1...) */
+* {
+  /* Ép màu đen xì cho toàn bộ */
+  color: #000000 !important;
+  /* Ép độ đậm mức 600 (Semi-bold) - cực kỳ rõ ràng */
+  font-weight: 600 !important;
+}
+
+/* 2. Ép các class màu xám của Tailwind phải "hiện nguyên hình" */
+[class*='text-gray-'],
+[class*='text-slate-'],
+[class*='text-zinc-'],
+[class*='text-muted-foreground'] {
+  color: #000000 !important;
+  opacity: 1 !important; /* Chặn luôn vụ làm mờ bằng opacity */
+}
+
+/* 3. Tắt cái làm mịn gây mờ chữ trên Windows */
+body {
+  -webkit-font-smoothing: auto !important; /* Trả về mặc định của Windows cho nét */
+  -moz-osx-font-smoothing: auto !important;
+  text-rendering: crispEdges !important; /* Ép viền chữ phải sắc cạnh */
+}
+
+/* 4. Làm các tiêu đề đen tuyền tuyệt đối */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+strong,
+b {
+  color: #000000 !important;
+  font-weight: 800 !important; /* Tiêu đề cho đậm hẳn lên mức Bold/Extra Bold */
+}
